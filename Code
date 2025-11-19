@@ -1,0 +1,136 @@
+#include<stdio.h>
+#include<string.h>
+int n=20;
+struct animelist
+{
+    char egname[50];
+    char jpname[50];
+    int season;
+    float ep;
+    int dub;
+};
+void jp(struct animelist s[],int *n, char input[50]);
+void eg(struct animelist s[],int *n, char input[50]);
+void add(struct animelist s[],int *n, char input[50]);
+int main()
+{
+    char input[50];
+    int option;
+    struct animelist s[100]=
+    {
+        {"naruto","naruto",2,720,1},
+        {"bleach","bleach",2,720,1},
+        {"one piece","one piece",1,1050,1},
+        {"Attack on Titan","Shingeki no kyojin",4,107,1},
+        {"spirited away","sen to chihiro no kamikakushi",1,1,1},
+        {"neon genesis evangelion","shinseiki evangelion",1,26,1},
+        {"demon slayer","kimetsu no yaiba",4,63,1},
+        {"erased","boku dake ga inai machi",1,12,1},
+        {"bleach","bleach",2,720,1},
+    
+    };
+    printf("Welcome to myanime.list\n");
+    option:
+    printf("Enter language to search title in: \n 1) English \n 2) Japanese (Japanglish)\n");
+    scanf("%d",&option);
+    if(option!=1 && option!=2)
+    {
+        printf("Invalid input \n Enter valid input");
+    goto option;
+    }
+    getchar();
+    printf("Enter name of the anime \n");
+    scanf("%[^\n]",&input);
+    switch (option)
+    {
+        case 1:
+        eg(s,&n,input);
+        break;
+        case 2:
+        jp(s,&n,input);
+        break;
+        default:
+        printf("Invalid input \n Enter valid input");
+    }
+    return 0;
+}
+
+
+
+void jp(struct animelist s[], int *n, char input[50])
+{
+    int i,choice;
+  printf("Checking title names in japanese... \n")  ;
+  for(i=0;i<*n;i++)
+  {
+   if(strcasecmp(input,s[i].jpname)==0)
+   {
+    printf("Found matching result : \n")  ;
+    printf(" Name: %s\n Season count: %d\n Episode count: %.2f\n Dub availability: %s\n",s[i].jpname,s[i].season,s[i].ep,s[i].dub?"Yes":"No");
+    return;
+   }
+   }
+   if(strcasecmp(input,s[i].jpname)!=0)
+ {
+ add(s,n,input);
+ }
+ 
+}    
+void eg(struct animelist s[], int *n , char input[50])
+{
+      int i,choice;
+      printf("Checking title names in english. \n")  ;
+        for(i=0;i<*n;i++)
+  {
+   if(strcasecmp(input,s[i].egname)==0)
+   {
+    printf("Found matching result : \n")  ;
+    printf("Name: %s\n Season count: %d\n Episode count: %.2f\n Dub availability: %s\n",s[i].egname,s[i].season,s[i].ep,s[i].dub?"Yes":"No");
+    return;
+   }
+   }
+   if(strcasecmp(input,s[i].egname)!=0)
+ {
+ add(s,n,input);
+ } 
+}
+void add(struct animelist s[], int *n , char input[50])
+{
+    int choice;
+  printf("No result found : \n")  ;
+  printf("Would you like to add your title to the database?\n1) Yes \n 2) No");
+  scanf("%d",&choice);
+  switch (choice)
+    {
+      case 1 :
+
+   printf("Enter following details of your title :\n");
+     getchar();
+   printf("English name: \n ");
+   scanf("%[^\n]",&s[*n].egname);
+     getchar();
+   printf("Japanese name\n");
+   scanf("%[^\n]",&s[*n].jpname);
+   printf("No.of seasons :\n");
+   scanf("%d",&s[*n].season);
+   printf("No.of episodes :\n");
+   scanf("%f",&s[*n].ep);
+    printf("Dub availability :\n 1) Yes \n 2) No \n");
+    scanf("%d",&s[*n].dub);   
+     (*n)++;
+     printf("Anime added successfully!\n");
+printf("\nHere is the information you added:\n");
+printf("English Name: %s\n", s[*n - 1].egname);
+printf("Japanese Name: %s\n", s[*n - 1].jpname);
+printf("Seasons: %d\n", s[*n - 1].season);
+printf("Episodes: %.2f\n", s[*n - 1].ep);
+printf("Dub: %s\n", s[*n - 1].dub ? "Yes" : "No");
+break;
+case 2:
+              
+   printf(" We are sorry for not providing result.\n");
+  break;
+             
+              
+  }
+}
